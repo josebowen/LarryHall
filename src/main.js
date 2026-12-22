@@ -156,7 +156,7 @@ const D = {
 const firstOf = (g) => STEPS.findIndex((s) => s[1] === g);
 let tab = 'time', group = 'file';
 function drawer(g, t) { group = g; tab = t || TABS[g][0][0]; stopAudio(); $('#tabs').innerHTML = TABS[g].map(([k, n]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${n}</button>`).join(''); $('#dbody').innerHTML = D[tab](); $('#dbody').scrollTop = 0; const d = $('#drawer'); if (!d.open) { d.showModal(); if (g !== 'about') EF.extra(g === 'file' ? 'Opened the case file' : 'Opened Listen and watch'); } }
-$('#drawer').addEventListener('close', () => { stopAudio(); $('#dbody').innerHTML = ''; });
+$('#drawer').addEventListener('close', () => { stopAudio(); if (!$('#drawer').open) $('#dbody').innerHTML = ''; });
 const frame = (box, t) => { box.innerHTML = `<iframe class="frame" title="${box.dataset.title}" src="https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&start=${t || 0}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; EF.extra('Watched ' + box.dataset.title); };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;

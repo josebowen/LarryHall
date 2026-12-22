@@ -39,7 +39,7 @@ export const PARTS = ['The room', 'The trial', 'The cellmate', 'The list', 'The 
 
 export const GUESS = {
   q: 'What was Larry Hall convicted of?',
-  opts: [['kidnap', 'One kidnapping'], ['one', 'One murder'], ['many', 'Several murders'], ['none', 'Nothing yet']],
+  opts: [['kidnap', 'One kidnapping'], ['one', 'One murder'], ['many', 'Several murders'], ['none', 'Kidnapping and murder']],
 };
 
 // ---------- Part one ----------
