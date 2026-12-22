@@ -167,4 +167,5 @@ document.addEventListener('click', (e) => {
 });
 addEventListener('beforeunload', stopAudio);
 go(0);
+if (all) drawer('file'); // the instructor link opens on the evidence
 window.__demo = { S, STEPS, go, C, LIST, rest, others, tally, drawer, EF, view: () => STEPS[S.i] };
